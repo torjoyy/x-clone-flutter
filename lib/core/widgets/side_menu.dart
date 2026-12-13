@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:x/core/theme/app_colors.dart';
 import 'package:x/core/theme/app_radius.dart';
 import 'package:x/core/theme/app_spacing.dart';
@@ -55,11 +55,9 @@ class SideMenu extends StatelessWidget {
                       Text('Following', style: AppTypography.caption,),
                     ],
                   )
-
                 ],
               )
             ),
-
             //Menu Items
             Expanded(
               child: Column(

@@ -1,33 +1,49 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:x/core/theme/app_colors.dart';
+import 'package:x/core/theme/app_typography.dart';
+import 'package:x/core/widgets/bottom_navbar.dart';
 import 'package:x/core/widgets/side_menu.dart';
+import 'package:x/pages/chats.dart';
+import 'package:x/pages/feedPage.dart';
+import 'package:x/pages/notification.dart';
+import 'package:x/pages/search.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
 
   @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  final scaffoldKey = GlobalKey<ScaffoldState>();
+  int _selectedIndex = 0;
+
+  final List<Widget> _pages = [
+    const Feedpage(),
+    const SearchPage(),
+    const NotificationPage(),
+    const ChatsPage(),
+  ];
+
+  @override
   Widget build(BuildContext context) {
-
-    final scaffoldKey = GlobalKey<ScaffoldState>();
-
     return Scaffold(
-
       key: scaffoldKey,
       backgroundColor: AppColors.background,
-      
+
+      // AppBar
       appBar: AppBar(
-        
         backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
-        title: Image.asset('assets/logo.png', height: 32, width: 32,),
-
+        title: Image.asset('assets/logo.png', height: 32, width: 32),
         leading: GestureDetector(
-          onTap: (){
+          onTap: () {
             scaffoldKey.currentState?.openDrawer();
           },
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
+          child: const Padding(
+            padding: EdgeInsets.all(8.0),
             child: CircleAvatar(
               backgroundImage: AssetImage('assets/profile.png'),
             ),
@@ -35,9 +51,21 @@ class Home extends StatelessWidget {
         ),
       ),
 
-      drawer: SideMenu(),
+      // Side Menu
+      drawer: const SideMenu(),
 
-      body: Center(child: Text('Welcome to x')),
+      // Body
+      body: _pages[_selectedIndex],
+
+      // Bottom NavigationBar (আলাদা উইজেট কল করা হলো)
+      bottomNavigationBar: BottomNavbar(
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      ),
     );
   }
 }

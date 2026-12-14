@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:x/core/theme/app_colors.dart';
+import 'package:X/core/theme/app_colors.dart';
 
 class AppTypography {
   AppTypography._();

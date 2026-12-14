@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:x/pages/home.dart';
+import 'package:X/pages/home.dart';
 
 class MyApp extends StatelessWidget {
   const new({super.key});

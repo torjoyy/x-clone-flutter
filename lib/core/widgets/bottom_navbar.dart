@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:x/core/theme/app_colors.dart';
-import 'package:x/core/theme/app_typography.dart';
+import 'package:X/core/theme/app_colors.dart';
+import 'package:X/core/theme/app_typography.dart';
 
 class BottomNavbar extends StatelessWidget {
   final int currentIndex;

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:x/core/theme/app_colors.dart';
-import 'package:x/core/theme/app_typography.dart';
-import 'package:x/core/widgets/bottom_navbar.dart';
-import 'package:x/core/widgets/side_menu.dart';
-import 'package:x/pages/chats.dart';
-import 'package:x/pages/feedPage.dart';
-import 'package:x/pages/notification.dart';
-import 'package:x/pages/search.dart';
+import 'package:X/core/theme/app_colors.dart';
+import 'package:X/core/theme/app_typography.dart';
+import 'package:X/core/widgets/bottom_navbar.dart';
+import 'package:X/core/widgets/side_menu.dart';
+import 'package:X/pages/chats.dart';
+import 'package:X/pages/feedPage.dart';
+import 'package:X/pages/notification.dart';
+import 'package:X/pages/search.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});

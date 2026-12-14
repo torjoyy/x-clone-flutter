@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:x/core/theme/app_colors.dart';
-import 'package:x/core/theme/app_radius.dart';
-import 'package:x/core/theme/app_spacing.dart';
-import 'package:x/core/theme/app_typography.dart';
+import 'package:X/core/theme/app_colors.dart';
+import 'package:X/core/theme/app_radius.dart';
+import 'package:X/core/theme/app_spacing.dart';
+import 'package:X/core/theme/app_typography.dart';
 
 class SideMenu extends StatelessWidget {
   const SideMenu({super.key});

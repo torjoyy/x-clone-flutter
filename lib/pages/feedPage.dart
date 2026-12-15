@@ -36,10 +36,10 @@ class _FeedpageState extends State<Feedpage> {
 
     PostModel(
       avatarUrl: 'assets/charles.jpg',
-      name: '@charles.here',
+      name: 'Charles',
       isVerified: true,
       brandLogoUrl: 'assets/brand_colaps.jpg',
-      username: '@ktnr23',
+      username: '@chshux',
       time: '1d',
       text: "some of this year's app icons [3]\n\nLet's make your one now.",
       mediaUrls: [

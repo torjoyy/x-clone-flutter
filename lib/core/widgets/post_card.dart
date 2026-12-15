@@ -3,6 +3,8 @@ import 'package:X/core/theme/app_typography.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:X/models/post_model.dart';
+import 'package:X/core/widgets/post_option_sheet.dart';
+
 
 class PostCard extends StatelessWidget {
   final PostModel post;
@@ -54,7 +56,12 @@ class PostCard extends StatelessWidget {
                       style: AppTypography.caption.copyWith(color: AppColors.textPrimary),
                     ),
                     const Spacer(),
-                    Icon(Icons.more_vert, color: AppColors.textPrimary,)
+                    GestureDetector(
+                      onTap: (){
+                        showPostOptionsMenu(context, post.username);
+                      },
+                      child: Icon(Icons.more_vert, color: AppColors.textPrimary,),
+                    )
                   ],
                 ),
 
@@ -140,26 +147,27 @@ Widget _buildMediaSection(){
 
 //play iconoverlay
 Widget _playIconOverlay(String duration){
-  return Stack(
-    children: [
-      Center(
-        child: Container(
-          padding: EdgeInsets.all(12),
-          decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
-          child: Icon(Icons.play_arrow, color: AppColors.textPrimary, size: 30,),
-        ),
-      ),
-      Positioned(
+  return Positioned(
         bottom: 10,
         left: 10,
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(),
-          child: Text(duration, style: AppTypography.caption.copyWith(color: AppColors.textPrimary),),
+          decoration: BoxDecoration(
+            color: Colors.blue.withOpacity(0.75),
+            borderRadius: BorderRadius.circular(16)
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.play_arrow, color: AppColors.textPrimary,),
+              SizedBox(width: 5,),
+              Text(duration, style: AppTypography.caption.copyWith(color: AppColors.textPrimary),)
+            ],
+          )
         )
-      )
-    ]
-  );
+      );
+  
+   
 }
 
 //actionButton
